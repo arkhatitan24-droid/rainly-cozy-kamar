@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171716">
+<title>★88★ RAINLY COZY — Digital Menu</title>
+<style>
+:root{--ink:#171716;--gold:#c9a96e;--cream:#f4f0e8;--muted:#77736b;--line:#ded6c8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--ink);color:var(--cream);padding:28px 18px 24px;text-align:center;border-bottom:3px solid var(--gold)}
+.brand{font: bold 27px Georgia,serif;letter-spacing:2px;color:var(--gold)}.sub{font-size:11px;letter-spacing:4px;margin-top:8px;color:#e8dfd0}
+header p{font-size:12px;color:#c9c3b8;margin:15px 0 0}
+main{max-width:760px;margin:auto;padding:20px 14px 110px}
+.notice{border:1px solid var(--gold);padding:13px;border-radius:10px;font-size:13px;line-height:1.5;background:#fffaf1;margin-bottom:22px}
+h2{font: bold 19px Georgia,serif;letter-spacing:1px;margin:27px 0 12px;border-bottom:1px solid var(--gold);padding-bottom:8px}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.item{background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item-name{font-weight:700;font-size:14px}.desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.price{font-weight:700;color:#87672f;white-space:nowrap;font-size:14px}
+.add{border:1px solid var(--gold);background:var(--ink);color:var(--gold);border-radius:20px;padding:8px 13px;font-weight:bold}
+.item-actions{display:flex;align-items:center;gap:10px}
+select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;font:14px Arial;color:var(--ink);margin-top:6px}
+label{font-size:13px;font-weight:bold;display:block;margin-top:13px}
+.cart{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:28px}
+.cart-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid #eee8de}
+.total{font-weight:bold;font-size:18px;display:flex;justify-content:space-between;margin-top:14px;color:#87672f}
+.primary{width:100%;border:0;border-radius:9px;background:var(--gold);color:#171716;padding:15px;font-weight:bold;font-size:15px;margin-top:17px}
+.secondary{border:1px solid var(--gold);background:transparent;border-radius:7px;padding:6px 10px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:20px}
+.empty{color:var(--muted);font-size:13px}
+@media(min-width:600px){.menu-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">★88★ RAINLY COZY</div>
+  <div class="sub">COZY X HANGOGI</div>
+  <p>DIGITAL MENU & ORDERING</p>
+</header>
+<main>
+  <div class="notice"><b>HOW TO ORDER</b><br>1. Pilih menu dan masukkan ke keranjang.<br>2. Isi nama dan nomor kamar.<br>3. Kirim pesanan melalui WhatsApp.<br>4. Pembayaran dilakukan di kasir.</div>
+  <div id="menu"></div>
+  <section class="cart">
+    <h2 style="margin-top:0">KERANJANG PESANAN</h2>
+    <div id="cartItems"><p class="empty">Belum ada menu yang dipilih.</p></div>
+    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+    <label>Nama pemesan<input id="customer" placeholder="Masukkan nama" autocomplete="name"></label>
+    <label>Nomor kamar<input id="table" placeholder="Contoh: 205" inputmode="numeric"></label>
+    <label>Catatan (opsional)<textarea id="note" rows="2" placeholder="Contoh: less sugar, tanpa es"></textarea></label>
+    <button class="primary" onclick="checkout()">PESAN VIA WHATSAPP</button>
+    <p class="desc">Pesanan baru terkirim setelah kamu menekan tombol Send/Kirim di WhatsApp. Pembayaran dilakukan di kasir.</p>
+  </section>
+</main>
+<footer>★88★ RAINLY COZY · Terima kasih sudah berkunjung.</footer>
+<script>
+const sections = [
+["ESPRESSO BASED",[
+["Espresso",20000,""],["Americano",35000,"Orange atau Strawberry flavour tersedia (+Rp5.000)"],["Cafe Latte",35000,""],["Cappucino",35000,""],["Mocha",43000,""],["Kopi Motoling",33000,""],["Avogato Ma'Vone",50000,"Espresso - Ice Cream - Vanilla"]
+]],
+["MOCKTAILS",[
+["Lemonade",35000,""],["Strawberry Sweet Heart",40000,""],["Kiss Orange Fresh",40000,""],["Tropical Sunset",45000,""]
+]],
+["TEA",[
+["Original Tea",15000,""],["Vanilla Tea",35000,""],["Strawberry Tea",35000,""],["Orange Tea",35000,""]
+]],
+["SIGNATURE COFFEE",[
+["Rainly Coffee",40000,"Vanilla"],["Kopi Baku Bawa",38000,"Gula Aren"],["Kopi 88",40000,"Coconut"],["Kopi Pejabat",43000,"Butterscotch"],["Caramel Macchiato",43000,""]
+]],
+["NON COFFEE",[
+["Red Velvet",35000,""],["Matcha Cihh",38000,""],["Regal Milk",38000,""],["Choco Cijen",38000,""],["Strawberry Fusion",38000,""]
+]],
+["SNACKS",[
+["Roti Segitiga",30000,"Topping tersedia (+Rp5.000)"],["Lontar Original",33000,"Topping tersedia (+Rp5.000)"]
+]],
+["ADD-ONS",[
+["Extra Shot",10000,"Tambahan espresso"]
+]]
+];
+const cart=[];
+const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
+function renderMenu(){
+ const root=document.getElementById("menu");
+ root.innerHTML=sections.map((s,si)=>`<section><h2>${s[0]}</h2><div class="menu-grid">${s[1].map((it,ii)=>`<div class="item"><div><div class="item-name">${it[0]}</div>${it[2]?`<div class="desc">${it[2]}</div>`:""}</div><div class="item-actions"><span class="price">${rupiah(it[1])}</span><button class="add" onclick="addItem(${si},${ii})">+</button></div></div>`).join("")}</div></section>`).join("");
+}
+function addItem(si,ii){
+ const item=sections[si][1][ii];
+ let extra=0, detail="";
+ if(item[0]==="Americano"){
+   const choice=prompt("Pilih rasa: ketik Orange atau Strawberry. Kosongkan jika original.");
+   if(choice && /^(orange|strawberry)$/i.test(choice.trim())){extra=5000;detail=choice.trim();}
+   else if(choice && choice.trim()!==""){alert("Pilihan rasa tidak dikenali. Americano ditambahkan sebagai original.");}
+ }
+ if(item[0]==="Roti Segitiga"||item[0]==="Lontar Original"){
+   const choice=confirm("Tambah topping (+Rp5.000)?\nOK = dengan topping, Batal = original");
+   if(choice){extra=5000;detail="dengan topping";}
+ }
+ const key=item[0]+"|"+detail;
+ const found=cart.find(x=>x.key===key);
+ if(found)found.qty++;else cart.push({key,name:item[0],detail,price:item[1]+extra,qty:1});
+ renderCart();
+}
+function changeQty(i,delta){cart[i].qty+=delta;if(cart[i].qty<=0)cart.splice(i,1);renderCart();}
+function renderCart(){
+ const el=document.getElementById("cartItems");
+ if(!cart.length){el.innerHTML='<p class="empty">Belum ada menu yang dipilih.</p>';document.getElementById("total").textContent=rupiah(0);return;}
+ el.innerHTML=cart.map((x,i)=>`<div class="cart-row"><span>${x.name}${x.detail?" ("+x.detail+")":""}<br><small>${rupiah(x.price)} × ${x.qty}</small></span><span><button class="secondary" onclick="changeQty(${i},-1)">−</button> ${x.qty} <button class="secondary" onclick="changeQty(${i},1)">+</button></span></div>`).join("");
+ document.getElementById("total").textContent=rupiah(cart.reduce((a,x)=>a+x.price*x.qty,0));
+}
+function checkout(){
+ const name=document.getElementById("customer").value.trim(),table=document.getElementById("table").value.trim(),note=document.getElementById("note").value.trim();
+ if(!cart.length){alert("Keranjang masih kosong.");return;}
+ if(!name||!table){alert("Isi nama pemesan dan nomor kamar terlebih dahulu.");return;}
+ let lines=cart.map(x=>`- ${x.name}${x.detail?" ("+x.detail+")":""} x${x.qty} = ${rupiah(x.price*x.qty)}`);
+ const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
+ const msg=`Halo RAINLY COZY, saya ingin memesan:\n\nNama: ${name}\nKamar: ${table}\n\n${lines.join("\n")}\n\nTotal: ${rupiah(total)}\nCatatan: ${note||"-"}\n\nPembayaran dilakukan di kasir.`;
+ location.href="https://wa.me/6282316344226?text="+encodeURIComponent(msg);
+}
+renderMenu();renderCart();
+</script>
+</body>
+</html>
