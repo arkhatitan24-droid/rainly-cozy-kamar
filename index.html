@@ -35,7 +35,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:20px}
 <body>
 <header>
   <div class="brand">★88★ RAINLY COZY</div>
-  <div class="sub">COZY X HANGOGI</div>
+  <div class="brand">X HANGOGI</div>
   <p>DIGITAL MENU & ORDERING</p>
 </header>
 <main>
@@ -113,7 +113,7 @@ function checkout(){
  if(!name||!table){alert("Isi nama pemesan dan nomor kamar terlebih dahulu.");return;}
  let lines=cart.map(x=>`- ${x.name}${x.detail?" ("+x.detail+")":""} x${x.qty} = ${rupiah(x.price*x.qty)}`);
  const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
- const msg=`Halo RAINLY COZY, saya ingin memesan:\n\nNama: ${name}\nKamar: ${table}\n\n${lines.join("\n")}\n\nTotal: ${rupiah(total)}\nCatatan: ${note||"-"}\n\nPembayaran dilakukan di kasir.`;
+ const msg=`Halo RAINLY COZY X HANGOGI, saya ingin memesan:\n\nNama: ${name}\nKamar: ${table}\n\n${lines.join("\n")}\n\nTotal: ${rupiah(total)}\nCatatan: ${note||"-"}\n\nPembayaran dilakukan di kasir.`;
  location.href="https://wa.me/6282316344226?text="+encodeURIComponent(msg);
 }
 renderMenu();renderCart();
